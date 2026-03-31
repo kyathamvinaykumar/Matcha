@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg-color: #050505;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  background-color: var(--bg-color);
+  font-family: 'Outfit', sans-serif;
+  color: #ffffff;
+  /* CLEAN RULE: No overflow: hidden on html/body that blocks scroll */
+}
+
+/* STEP 1 & 3: CANVAS z-0 */
+.canvas-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+.canvas-bg canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* STEP 4 & 3: GRADIENT OVERLAY z-5 */
+.canvas-bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 5;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+}
+
+/* STEP 2 & 3: MAIN WRAPPER z-10 */
+.main-scroll-content {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  /* REMOVED: overflow-y: auto since we want normal document scroll without nested hijacking */
+}
+
+/* STEP 6: CONTENT WRAPPER */
+.content-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+/* ALL SECTIONS: Normal flow, relative, z-10, full width */
+.scrolly-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  /* It naturally expands to 600vh because of 6 children with 100vh each */
+}
+
+.scroll-section {
+  position: relative;
+  z-index: 10;
+  height: 100vh; /* Replaces the 'absolute' chaos with natural DOM flow */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.solid-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bg-color);
+  padding: 5rem 0;
+}
+
+/* Alignment utilities */
+.align-center .content-wrapper { text-align: center; }
+.align-left .content-wrapper { text-align: left; }
+.align-right .content-wrapper { text-align: right; }
+
+/* STEP 4: CLEAN TEXT VISIBILITY */
+.title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -2px;
+  color: #ffffff; /* pure white */
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7); /* text-white/70 */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Special color for the explosive text but keeps it simple */
+.text-accent {
+  color: #E2E8CE;
+}
+
+.body-text, .ingredients {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.ingredients {
+  list-style: none;
+}
+.ingredients li { margin-bottom: 1rem; }
+
+/* STEP 7: BUTTONS & LINKS */
+.btn-simple {
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bg-color);
+  background: #ffffff;
+  border: none;
+  border-radius: 50px; /* simple rounded */
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.2s;
+  /* Removed heavy shadows/scaling */
+}
+.btn-simple:hover {
+  opacity: 0.8;
+}
+
+.footer-links {
+  margin-top: 4rem;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+}
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* ESSENTIAL SECTIONS STYLE: WHY THIS WORKS */
+.section-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 3rem;
+  font-weight: 800;
+}
+.centered { text-align: center; }
+
+.grid-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.feature-card {
+  background: #0a0a0a;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-text {
+  padding: 1.5rem;
+}
+
+.card-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.card-text p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ORDER MODAL */
+.order-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.order-modal {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.order-modal h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.order-modal p {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.close-btn:hover { color: #fff; }
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 1rem;
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #fff;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* CONFIRMATION PAGE */
+.confirmation-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 200;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
